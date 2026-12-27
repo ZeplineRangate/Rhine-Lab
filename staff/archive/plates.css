@@ -1,0 +1,101 @@
+/* Oblique projection of the glass rack. Coordinates are relative to the height of the viewing field. */
+.field {
+  --background:#eeece6; --sky:#faf9f6; --rim:#b4a892; --panel:#f6f3ec;
+  --light:#fffefb; --shade:#c7b8a5; --wire:#72664d;
+  --beam:#ffbd4e; --under:#b4a081; --glass-alpha:.77;
+  height:clamp(452px,35vw,680px); position:relative; isolation:isolate; overflow:hidden;
+  background:linear-gradient(110deg,var(--sky) 6%,var(--background) 77%);
+  border-bottom:1px solid var(--hair);
+}
+.shelf {
+  pointer-events:none; position:absolute; inset:0; z-index:-2;
+  background:radial-gradient(ellipse 42% 32% at 74% 92%,var(--under),transparent),
+    radial-gradient(ellipse 35% 70% at 70% 45%,var(--light),transparent 100%);
+  mask-image:linear-gradient(90deg,transparent 29%,#0001 36%,#000b 53%,#000 63%);
+}
+.rig { position:absolute; top:0; left:68%; transform:translateX(-50%); height:100%; aspect-ratio:2.8; container-type:size; }
+.sleeve,#elevator,.slot,.rig .retiring { position:absolute; height:63%; width:82cqh; left:calc(50% - 41cqh); top:20.2%; }
+.sleeve { margin-left:calc(var(--n)*6.65cqh); margin-top:calc(61cqh + var(--n)*2.2cqh); }
+.slide-glass { position:relative; width:100%; height:100%; color:#22211e; container-type:size; isolation:isolate; text-align:left;
+  background:
+    linear-gradient(128deg,#fffc,transparent 11%,#fff3 32%,#fff7 33%,transparent 51%,#fff2 76%,#fff9),
+    linear-gradient(5deg,#ffdeb6ae,#f3efe6d6 26%,#fdfbf5e0 79%,#fffef6ce);
+  box-shadow:inset 1px 1.5px 1px #fff, inset -1px -2px 2px #fff9,inset 0 0 8px #fffa,0 0 1px var(--rim),0 6px 12px #65513c16;
+}
+.rig .slide-glass { transform:skewY(-14deg); }
+.rig .slide-glass:before,.rig .slide-glass:after { content:""; position:absolute; pointer-events:none; z-index:-1; }
+.rig .slide-glass:before { right:100%; top:0; width:2.3%; height:100%; transform-origin:right; transform:skewY(30deg);
+  background:linear-gradient(90deg,#fff9,transparent 8%,#fff5 81%,#fffa),linear-gradient(174deg,var(--light),var(--shade) 38%,var(--light) 42%,var(--rim) 77%,var(--light));
+  box-shadow:inset 0 1px 1px #fff8,inset 0 -1px 1px var(--rim); }
+.rig .slide-glass:after { bottom:100%; left:0; width:100%; height:1.73%; transform-origin:bottom; transform:skewX(60deg);
+  background:linear-gradient(100deg,var(--light),var(--panel) 17%,var(--light) 43%,var(--shade) 78%,var(--light));
+  box-shadow:inset 1px 1px 1px #fff9,0 -1px 1px #65533114; }
+.bolt { display:block; position:absolute; width:2.08%; aspect-ratio:1; border-radius:50%; transform:scaleX(.84);
+  background:radial-gradient(ellipse at 39% 38%,#fff,transparent 16%),radial-gradient(ellipse,#756e67 4%,#4d4a44 24%,transparent 35%),conic-gradient(from 190deg,#fff,#817b72,#fff 38%,#a39787 62%,#fff 90%);
+  box-shadow:.4px 1px 1px #69543f59,0 0 0 .2px #7774,1px -1px 1px white; }
+.fasteners .bolt:nth-child(1),.fasteners .bolt:nth-child(2){top:4%}
+.fasteners .bolt:nth-child(3),.fasteners .bolt:nth-child(4){bottom:4%}
+.fasteners .bolt:nth-child(odd){left:3.3%}
+.fasteners .bolt:nth-child(even){right:3.3%}
+.sample { position:absolute; display:block; max-width:none; object-fit:contain; filter:drop-shadow(-5px 7px 4px #63462418); z-index:1; }
+.flower { height:84%; width:66%; bottom:3.5%; left:20%; filter:saturate(.91) contrast(.98) drop-shadow(-5px 6px 4px #644b3021); transform:rotate(8deg); }
+.pass { height:86%; width:70%; left:16%; top:3% }
+.film { height:71%; width:65%; left:24.5%; top:15%; transform:rotate(3deg); }
+.orbit { height:80%; width:68%; left:17%; top:9% }
+.graphite { position:absolute; width:24%; left:5%; top:41%; transform:rotate(-11deg); opacity:var(--transmission,0); color:#462813 }
+.inscription { position:absolute; top:11%; left:7.8%; width:19.5%; font-family:Arial,sans-serif; line-height:1.15; z-index:2; }
+.slide-glass[data-n="3"] .inscription {width:16.5%}
+.inscription small,.inscription strong,.inscription b { display:block; }
+.inscription small { font-size:2.17cqw; font-weight:900; letter-spacing:-.045em; border-bottom:.28cqw solid; padding-bottom:.63cqw; }
+.inscription small span { font-size:1.4cqw; }
+.inscription strong { font-size:3.18cqw; letter-spacing:-.055em; padding:.55cqw 0 1.35cqw; }
+.inscription b { font:600 1.46cqw/1.2 var(--mono); letter-spacing:-.04em; }
+.batch { position:absolute; width:4.6%; left:0; top:10.8%; height:8%; background:#ed7827; box-shadow:inset 1px 0 #fff6; }
+.ticks { position:absolute; width:3.2%; top:24%; right:5.4%; height:50%; background:repeating-linear-gradient(0deg,#544f47 0 .17cqw,transparent .17cqw 5cqw); }
+.ticks:before { content:''; position:absolute; width:52%; right:0; inset-block:0; background:repeating-linear-gradient(0deg,#756c61 0 1px,transparent 1px 1cqw); }
+.micro { position:absolute; font:1.45cqw var(--mono); bottom:10.8%; right:6%; letter-spacing:.05em; }
+.imprint { position:absolute; width:10%; height:6.4%; top:10.7%; right:6.4%; background:url(../../assets/brand/mark-ink.png) center/contain no-repeat; }
+.bars { position:absolute; width:16%; height:7%; left:7.7%; bottom:11%; background:var(--barcode); }
+.traces { position:absolute; inset:21% 15% 13%; opacity:.26; background:
+ linear-gradient(#676457 1px,transparent 1px) center center / 100% 25%,
+ linear-gradient(90deg,#676457 1px,transparent 1px) center center / 25% 100%; mask-image:radial-gradient(#0009,transparent 73%); }
+.pool { position:absolute; inset:61% 24% -40%; background:radial-gradient(ellipse at 45% 45%,var(--beam) 4%,transparent 59%); filter:blur(12px); opacity:.62; }
+.slot { transform:translateY(60cqh) skewY(-14deg); background:linear-gradient(var(--beam),#ffe7b5); box-shadow:0 0 12px var(--beam); }
+.spare {
+  background:linear-gradient(178deg,var(--panel) 0%,transparent 21%),
+    linear-gradient(90deg,var(--shade),var(--panel) 9%,var(--shade) 11%,var(--panel) 37%,var(--shade) 78%);
+  box-shadow:inset 0 .27cqh .21cqh var(--light),inset .35cqh 0 .28cqh var(--light),inset 0 -24cqh 25cqh var(--shade),-2.3cqh .45cqh 2cqh -.76cqh #6e553123;
+  opacity:var(--glass-alpha);
+}
+.spare:after { height:2.4%!important; }
+.spare:before { width:3.25%!important; }
+.spare .bolt { width:1.97%; top:2.1%; opacity:.89; }
+.spare .bolt:first-child { left:1.8% } .spare .bolt:nth-child(2) { right:1.8% }
+.spare i:last-child { display:block; position:absolute; top:4%; left:6%; width:4.3%; height:6%; background:color-mix(in srgb,var(--wire) 36%,transparent); }
+.sleeve:nth-child(3n) .spare i:last-child { background:#de923e9c }
+.sleeve:nth-child(2n) .spare { background:linear-gradient(174deg,var(--panel),var(--shade) 36%,var(--panel)); }
+.back-rack { position:absolute; inset:0; filter:blur(.28cqh); opacity:.86; mask-image:linear-gradient(135deg,transparent 23%,#000 53%); }
+.front-rack { position:absolute; inset:0; mask-image:linear-gradient(96deg,#000 60%,#0008 85%); }
+#elevator { transition:translate .5s cubic-bezier(.18,.74,.22,1); }
+#elevator .slide-glass { backdrop-filter:blur(.98cqh); }
+.field:has(.inspect:hover) #elevator { translate:0 -1.5cqh }
+.field:has(.inspect:hover) .slide-glass:not(.spare) { box-shadow:inset 1px 2px 1px #fff,inset -1px -2px 1px #fff,0 14px 19px #76562d1f; }
+:root[data-theme=dark] .field {
+  --background:#202220; --sky:#161817; --rim:#35312b; --panel:#79796f; --glass-alpha:.84;
+  --light:#bcb8a9; --shade:#35322c; --beam:#ff9624; --under:#473927; --wire:#e8e0c9;
+}
+:root[data-theme=dark] .back-rack { opacity:.52 }
+:root[data-theme=dark] .rig .slide-glass:after { box-shadow:inset 0 .75px 0 #fffa; }
+:root[data-theme=dark] .shelf { background:radial-gradient(ellipse 37% 90% at 69% 90%,#c08849b5,transparent 81%); }
+:root[data-theme=dark] #elevator .slide-glass { box-shadow:inset 0 0 7px white,0 0 38px #ffe9bb40; }
+@media(max-width:1100px){
+  .rig {height:92%; top:8%;left:71%}
+}
+@media(max-width:850px){
+  .rig {height:81%; top:19%; left:73%}
+}
+@media(max-width:720px){
+  .shelf { height:clamp(260px,78vw,365px); mask-image:linear-gradient(to bottom,black 91%,transparent); }
+  .rig {height:96%; left:51%; top:0}
+}
+@media(prefers-reduced-motion:reduce){ #elevator {transition:none} }

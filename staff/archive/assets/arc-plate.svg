@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 1000">
+  <defs>
+    <pattern id="etch" width="5" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+      <path fill="#cac8ba" d="M0 0h5v8H0z"/>
+      <path stroke="#424743" stroke-width=".9" d="M1 0v8"/>
+    </pattern>
+    <pattern id="shade" width="4" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-26)">
+      <path fill="#515550" d="M0 0h4v8H0z"/>
+      <path stroke="#e2ded0" stroke-width=".65" d="M2 0v8"/>
+    </pattern>
+    <pattern id="mesh" width="22" height="32" patternUnits="userSpaceOnUse">
+      <path fill="none" stroke="#272c29" stroke-width="2" d="M0 0l22 32V0L0 32Z"/>
+      <path stroke="#575954" stroke-width="1" d="M0 16h22"/>
+    </pattern>
+    <linearGradient id="metal" x2="0" y2="1">
+      <stop stop-color="#f7f4e7"/><stop offset=".32" stop-color="#ebe8db"/>
+      <stop offset=".34" stop-color="#d7d5c9"/><stop offset=".64" stop-color="#c7c6b9"/>
+      <stop offset=".66" stop-color="#797d73"/><stop offset=".93" stop-color="#666b63"/>
+      <stop offset="1" stop-color="#b0aea1"/>
+    </linearGradient>
+    <g id="spoke">
+      <path fill="url(#etch)" d="M-33-14-37-439H-17L-13-14ZM4-14 12-439H29L22-14Z"/>
+      <path fill="none" stroke-width="3" d="M-23-42-30-424M15-46 21-410M-17-89 7-143-18-197 11-251-20-305 14-359-20-415"/>
+      <path fill="#363a36" d="M-40-430v-12h72v12zm9 275h56v9h-56zm-3-155h61v7h-61z"/>
+      <path fill="#e9e4d5" d="M-44-429h80l-12 32h-56zM-37-177h16v52h-16zM6-179h20v31H6z"/>
+      <path stroke-width="1" d="M-33-422H28M-35-416H26M-31-406H23M-29-172v42M13-174v20"/>
+    </g>
+    <g id="radial">
+      <use xlink:href="#spoke" transform="rotate(90) scale(1 .4)"/>
+      <path fill="url(#shade)" d="M4-36 137-311l17 8L21-15ZM9 26 138 311l16-9L25 11Z"/>
+      <path fill="none" stroke-width="3" d="M-19-12 105-365M-19 12 105 365M-27 29 73 391M-27-29 73-391"/>
+      <path fill="#d5d4c8" d="M117-289l31-43 17 11-28 48zM117 289l31 43 17-11-28-48z"/>
+    </g>
+    <!-- The lateral service galleries are seen edge on. -->
+    <g id="clamp">
+      <path fill="#343b37" d="M-37-8H24V9h-61Z"/>
+      <path fill="#ece9da" stroke-width="1.5" d="M-37-6H19v8h-56zm3-6h9v23h-9zM5-9h12V9H5z"/>
+      <path fill="none" stroke-width="1" d="M-24-2H4M10-6V6"/>
+    </g>
+    <g id="galleries">
+      <use xlink:href="#clamp" x="-51" y="-473"/>
+      <use xlink:href="#clamp" x="-98" y="-424"/>
+      <use xlink:href="#clamp" x="-139" y="-346"/>
+      <use xlink:href="#clamp" x="-170" y="-245"/>
+      <use xlink:href="#clamp" x="-189" y="-127"/>
+      <path fill="#ebe6d8" d="M-176-335l-9 22h31l9-22ZM-211-208l-7 33h49l7-33Z"/>
+      <path fill="#a85430" d="M-203-208h12l-7 33h-12z"/>
+      <path fill="none" stroke-width="1.3" d="M-177-331h29m-31 6h28m-31 6h28M-177-204l-6 26m4 0 6-26"/>
+    </g>
+    <g id="rail">
+      <path fill="none" d="M0 490a196 490 0 0 1 0-980"/>
+    </g>
+    <g id="wall">
+      <path fill="url(#shade)" d="M-35 490a196 490 0 0 1 0-980H24a196 490 0 0 0 0 980Z"/>
+      <g stroke="#e5e0d3" stroke-width="2">
+        <use xlink:href="#rail" x="-31"/><use xlink:href="#rail" x="-26"/>
+        <use xlink:href="#rail" x="-11"/><use xlink:href="#rail" x="-4"/>
+        <use xlink:href="#rail" x="16"/>
+      </g>
+      <use xlink:href="#rail" x="-19" stroke="#202624" stroke-width="5"/>
+      <use xlink:href="#rail" x="6" stroke="#ccc8bb" stroke-dasharray="7 6" stroke-width="5"/>
+      <use xlink:href="#galleries"/><use xlink:href="#galleries" transform="scale(1 -1)"/>
+      <use xlink:href="#clamp" x="-196"/>
+    </g>
+    <!-- One twelfth of the pressurised ring and its access covers. -->
+    <g id="bay">
+      <path fill="#dddccf" stroke-width="3" d="M0-487a487 487 0 0 1 243.5 65.24l-22 38.1A443 443 0 0 0 0-443Z"/>
+      <path fill="none" stroke-width="1.6" d="M3-481a481 481 0 0 1 235 63M2-451a451 451 0 0 1 222 60"/>
+      <path fill="#383e39" d="M19-477l39 3-1 9-39-3ZM24-458l21 1-.4 4-21-1Z"/>
+      <path fill="none" d="M-4-490v50m8-50v50M78-480l-7 42M181-451l-17 40"/>
+      <g transform="rotate(15)">
+        <path fill="url(#etch)" d="M-37-475h74v20h-74Z"/>
+        <path fill="#f3efe1" d="M-23-477h46v24h-46Z"/>
+        <path d="M-16-470h32m-32 6h32m-23 6H7" stroke-width="1.5"/>
+      </g>
+      <g transform="rotate(25)">
+        <path fill="#383f3a" d="M-19-479h38v7h-38zm0 15h38v4h-38z"/>
+        <circle r="4" cy="-451" fill="#b35b35"/>
+      </g>
+    </g>
+    <g id="sector">
+      <use xlink:href="#bay"/><use xlink:href="#bay" transform="rotate(30)"/><use xlink:href="#bay" transform="rotate(60)"/>
+      <path fill="#a55532" d="M-8-490H8v50H-8Z"/>
+      <path fill="#f9f4e6" d="M-11-478h22v18h-22Z"/>
+    </g>
+    <g id="wheel">
+      <use xlink:href="#wall" transform="translate(-11) scale(-.898 .898)"/>
+      <use xlink:href="#wall"/>
+      <g transform="translate(24) scale(.4 1)">
+        <circle r="465" fill="none" stroke="#292f2c" stroke-width="54"/>
+        <g stroke-width="2.5">
+          <use xlink:href="#sector"/><use xlink:href="#sector" transform="rotate(90)"/>
+          <use xlink:href="#sector" transform="rotate(180)"/><use xlink:href="#sector" transform="rotate(270)"/>
+        </g>
+        <circle r="434" fill="none" stroke-width="3"/>
+        <circle r="430" fill="none" stroke-dasharray="2 11" stroke-width="6"/>
+        <circle r="496" fill="none" stroke-width="2.5"/>
+      </g>
+    </g>
+    <!-- Foreground rim crosses the near end of the long pressure hull. -->
+    <clipPath id="near"><path d="M-250-488H-20V488h-230Z"/></clipPath>
+    <g id="coupler">
+      <path fill="url(#shade)" d="M-8-43H9Q-4 0 9 43H-8Q-22 0-8-43Z"/>
+      <path fill="none" stroke="#f2eee2" stroke-width="1.6" d="M-4-41Q-17 0-4 41M4-41Q-9 0 4 41"/>
+      <path fill="#dedbcd" d="M-17-8H7V5h-24Z"/>
+      <path d="M-12-4H3m-15 5H-2" stroke-width="1"/>
+    </g>
+    <g id="pod">
+      <path fill="url(#metal)" d="M0-38H96l16 12v52L96 38H0Q-12 0 0-38Z"/>
+      <path fill="url(#etch)" d="M4-30H89l-3 13H2ZM1 12h86l4 10H4Z"/>
+      <path fill="#eae7db" d="M9-29H42v11H9zM51-29h12v11H51zM16-7h58v16H16Z"/>
+      <path fill="#3f4641" d="M11 25H91v8H11zM52-4h18v9H52z"/>
+      <path fill="none" stroke-width="1.2" d="M10-11H89M15 36h78M22-3h20m-20 4h20m-20 4h14M93-36Q82 0 93 36"/>
+      <path fill="#ae5d38" d="M75-29h10l-1 10h-10z"/>
+      <use xlink:href="#coupler"/>
+    </g>
+    <g id="mast">
+      <path fill="url(#etch)" d="M-10 0v-34l7-17V-87H4v36l6 17V0Z"/>
+      <path fill="#323a36" d="M-6-78H8v13H-6ZM-14-19H9v8h-23Z"/>
+      <path fill="none" d="M0-87v-41M-3-13v-26M9-30h6v-30H6"/>
+      <circle cy="-125" r="3.5" fill="#b85f35"/>
+    </g>
+    <g id="arm">
+      <path fill="url(#metal)" d="M12-21H360l36 9V12l-36 9H12Z"/>
+      <path fill="url(#mesh)" d="M120-16H472V16H120Z"/>
+      <path fill="url(#shade)" d="M97-22H367v6H97ZM214 16H466v6H214Z"/>
+      <path fill="#d8d5c6" d="M287-26H342l7 9V14l-8 13H287ZM387-20h15v39h-15ZM457-19h12v40h-12Z"/>
+      <path fill="none" d="M291-21h46m-46 5h46m-46 4h18M304 0h28v16h-28Z"/>
+      <path fill="#ae542e" d="M293-25H304v51H293Z"/>
+      <path fill="url(#metal)" d="M465-11h27l14 6h33V5h-33l-14 7h-27Z"/>
+      <path fill="none" d="M469-6h19m-19 4h19M536 0h83M488-9V-31m-5 19v-6h14v6M381-15l22-21H282l-18 15M252 26h127l14-9"/>
+      <path d="M502 8V-8m19 16V-8m13 11h22" stroke-width="4"/>
+      <circle r="3" cx="614" fill="#bb633d"/>
+    </g>
+  </defs>
+  <g transform="translate(500 500) rotate(-41)" stroke="#282e2a" stroke-width="2" stroke-linejoin="round" fill="none">
+    <use xlink:href="#radial"/>
+    <use xlink:href="#spoke"/><use xlink:href="#spoke" transform="scale(1 -1)"/>
+    <use xlink:href="#wheel"/>
+    <use xlink:href="#arm"/>
+    <use xlink:href="#arm" transform="scale(-1 -1)"/>
+    <use xlink:href="#mast" transform="translate(-346 -25) scale(.7)"/>
+    <use xlink:href="#mast" transform="translate(293 25) scale(.46 -.56)"/>
+    <use xlink:href="#pod" transform="translate(-360) scale(.63)"/>
+    <use xlink:href="#pod" transform="translate(-283) scale(.81)"/>
+    <use xlink:href="#pod" transform="translate(-194) scale(.91)"/>
+    <use xlink:href="#pod" transform="translate(-100)"/>
+    <use xlink:href="#pod" transform="translate(60)"/>
+    <use xlink:href="#pod" transform="translate(166) scale(.78)"/>
+    <use xlink:href="#coupler" transform="translate(251) scale(.73)"/>
+    <use xlink:href="#mast" transform="translate(166 -24) scale(.55)"/>
+    <use xlink:href="#mast" transform="translate(31 -43) scale(1.25 1.38)"/>
+    <use xlink:href="#mast" transform="translate(-40 42) scale(1 -1)"/>
+    <path fill="url(#metal)" d="M-61-47h94l30 16V31L33 47h-94Q-77 0-61-47Z"/>
+    <use xlink:href="#coupler" transform="translate(-53) scale(1.13)"/>
+    <use xlink:href="#coupler" transform="translate(36) scale(1.13)"/>
+    <path fill="#e7e4d7" d="M-34-48h46l9 35H-41ZM-33 48h46l8-35H-41Z"/>
+    <path fill="url(#shade)" d="M-27-43H7v15h-34ZM-29 29H9v14h-38Z"/>
+    <circle cx="-12" r="26" fill="#ac5730"/>
+    <circle cx="-12" r="21" fill="url(#metal)"/>
+    <circle cx="-12" r="16" fill="url(#shade)" stroke-dasharray="3 2" stroke-width="5"/>
+    <circle cx="-12" r="9" fill="#d9d6c8"/>
+    <path d="M-39 17H-72l-20 27H-143M-30-21H-68l-8-11H-142M16 6h61l16 13h67m-100 10h21l11 15h41" stroke-width="4"/>
+    <path d="M-39 17H-72l-20 27H-143M-30-21H-68l-8-11H-142M16 6h61l16 13h67m-100 10h21l11 15h41" stroke-width="1.5" stroke="#e8e3d3"/>
+    <use xlink:href="#radial" transform="translate(-10) scale(-1 1)"/>
+    <use xlink:href="#wheel" clip-path="url(#near)"/>
+  </g>
+</svg>

@@ -1,0 +1,51 @@
+/* Only the current extract goes to paper. The register and night shift have no folio. */
+html[data-lights]:has(#reader:not([hidden]) .folio) {
+  --bg:white; --plate:white; --ink:#111; --ink-2:#393939; --line:#bbb;
+  --line-2:#777; --pencil:#272727; --hot:#111; --gut:0px;
+  color-scheme:light;
+  background:white;
+  color:var(--ink);
+}
+body:has(#reader:not([hidden]) .folio) {
+  overflow:visible; min-width:0; min-height:0; padding:0;
+}
+body:has(#reader:not([hidden]) .folio) > :not(#main),
+body:has(#reader:not([hidden]) .folio) dialog::backdrop,
+#reader:has(.folio) > :not(.folio),
+.folio .margins > :not(.pencil) {display:none!important}
+
+/* Use the printer's paper size and margins, including US Letter and A4. */
+.folio {display:block; --text:10.5pt; --lead:0px; --top:5mm; padding:0}
+.print-heading {
+  display:flex; align-items:center; gap:2.5mm; margin-bottom:5mm;
+  break-after:avoid; font-size:10pt;
+}
+.print-heading img {width:13mm}
+.print-heading b {font-size:13pt; letter-spacing:-.04em; font-weight:800}
+.print-heading span {margin-left:auto; text-align:right}
+.folio > .accession {
+  font-size:9pt; gap:3mm; padding-bottom:2mm; break-after:avoid;
+  border-bottom:1.25pt solid var(--ink);
+}
+.accession i {height:0; border-top:.6pt solid var(--line-2)}
+.barcode {width:26mm; height:5mm; print-color-adjust:exact; -webkit-print-color-adjust:exact}
+.folio .sheet h1 {font-size:20pt; line-height:1.2; padding:5mm 0; break-after:avoid}
+.folio .abstract {max-width:none; margin-bottom:5mm; break-after:avoid}
+.folio .revision {padding:3mm 0 5mm}
+.folio .revision header {font-size:9pt; margin-bottom:3mm; break-after:avoid}
+.folio .revision header b {font-size:9pt}
+.folio .revision .prose {max-width:none; line-height:1.58; orphans:3; widows:3}
+.folio .prose p+p {margin-top:.6em}
+.folio .prose p, .folio .sealed, .folio .memo, .folio .pencil,
+.folio .readings tr, .folio .trace {break-inside:avoid}
+.folio .memo, .folio .end-line {break-before:avoid}
+.folio .memo {margin-top:3mm; padding-left:3mm; border-left:1pt solid; font-size:10pt}
+.folio .sealed p, .folio .readings th, .folio .trace figcaption {font-size:9pt}
+.folio .readings {margin-top:3mm; font-size:10pt}
+.folio .readings :is(th,td) {padding:2mm 3mm 2mm 0}
+.folio .trace {max-width:100%; margin-top:5mm}
+.folio .trace svg {height:auto; max-height:70mm}
+.folio .end-line {padding-top:2mm; font-size:8.5pt}
+.folio .margins .pencil {margin-top:6mm; border-top:1pt solid; padding:3mm 0 0}
+.folio .pencil h3 {font-size:9pt; margin-bottom:2mm}
+.folio .pencil p {font-size:10pt; line-height:1.55}

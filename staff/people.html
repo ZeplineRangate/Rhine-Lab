@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en-US" data-lang="en" data-staff data-lights="on">
+<!-- 同人虚构作品，仅供本地测试，不公开发布。《明日方舟》、莱茵生命及其标识归鹰角网络所有。 -->
+<head>
+<meta charset="utf-8">
+<style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-en="People, Rhine Lab staff" data-zh="人员，莱茵生命内网">People, Rhine Lab staff</title>
+<link rel="icon" href="../assets/brand/icon.png">
+<script src="../assets/js/boot.js"></script>
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/staff.css">
+</head>
+<body>
+<header class="bar workbar" data-page="people"></header>
+<main id="main">
+ <div class="people" id="directory">
+  <section class="list">
+    <div class="hd"><h1><span lang="en">People</span><span lang="zh-CN">人员</span></h1><input id="who" type="search" autocomplete="off" spellcheck="false" data-ph="Name, number or section|姓名、工牌号或科室" aria-label="Find a person"></div>
+    <table class="staff-t"><thead><tr><th><span lang="en">Badge</span><span lang="zh-CN">工牌</span></th><th><span lang="en">Name</span><span lang="zh-CN">姓名</span></th><th><span lang="en">Section</span><span lang="zh-CN">科室</span></th><th><span lang="en">State</span><span lang="zh-CN">状态</span></th><th><span lang="en">Last door</span><span lang="zh-CN">最后一次刷卡</span></th></tr></thead><tbody id="staff"></tbody></table>
+  </section>
+  <aside class="person" id="person"></aside>
+ </div>
+ <section id="profile" class="profile" hidden>
+   <div class="profile-nav">
+     <a id="to-list" href="#directory"><span lang="en">Staff directory</span><span lang="zh-CN">人员名录</span></a>
+     <button type="button" id="out" hidden><span lang="en">Sign out</span><span lang="zh-CN">退出登录</span></button>
+   </div>
+   <div class="profile-top" id="profile-top"></div>
+   <section id="desk" hidden aria-labelledby="desk-heading">
+     <div class="desk-heading">
+       <h2 id="desk-heading"><span lang="en">My desk</span><span lang="zh-CN">我的工作台</span></h2>
+       <div id="desk-switch"></div>
+     </div>
+     <div id="desk-content"></div>
+   </section>
+ </section>
+</main>
+<footer class="log" id="log">
+  <button id="strip" type="button" aria-expanded="false" aria-controls="drawer"></button>
+  <div class="drawer" id="drawer"><div class="scroll" tabindex="0"><table><tbody id="logbody"></tbody></table></div><p><span lang="en">Entries cannot be edited or removed.</span><span lang="zh-CN">日志不能修改，也不能删除。</span><button type="button" id="wipe" class="link"><span lang="en">Start over (demo only)</span><span lang="zh-CN">从头开始（仅演示用）</span></button></p></div>
+</footer>
+<div id="toast" role="status"></div>
+<script src="../assets/js/sections.js"></script>
+<script src="../assets/js/people.js"></script>
+<script src="../assets/js/records.js"></script>
+<script src="../assets/js/workspace.js"></script>
+<script src="../assets/js/staff.js"></script>
+<script src="../assets/js/access.js"></script>
+<script src="archive/catalog.js"></script>
+<script src="archive/catalog-en.js"></script>
+<script src="archive/register-data.js"></script>
+<script src="../assets/js/directory.js"></script>
+</body>
+</html>

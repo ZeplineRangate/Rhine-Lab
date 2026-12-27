@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en-US" data-lang="en" data-staff data-lights="on">
+<!-- 同人虚构作品，仅供本地测试，不公开发布。《明日方舟》、莱茵生命及其标识归鹰角网络所有。 -->
+<head>
+<meta charset="utf-8">
+<style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-en="Today, Rhine Lab staff" data-zh="今日，莱茵生命内网">Today, Rhine Lab staff</title>
+<link rel="icon" href="../assets/brand/icon.png">
+<script src="../assets/js/boot.js"></script>
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/staff.css">
+</head>
+<body>
+<header class="bar workbar" data-page="today"></header>
+<main id="main">
+  <div class="day"><h1 id="date"></h1><dl id="shift"></dl></div>
+  <div class="hours" id="hours"></div>
+  <div class="floor">
+    <section class="notices"><h2><span lang="en">Notices</span><span lang="zh-CN">通知</span></h2><ul id="notices"></ul></section>
+    <div class="side">
+      <section><h2><span lang="en">Waiting for you</span><span lang="zh-CN">等你处理</span></h2><ul class="todo" id="todo"></ul></section>
+      <section><h2><span lang="en">Last night’s roll call</span><span lang="zh-CN">昨晚点名</span></h2><table class="roll" id="roll"></table><p class="small" id="rollnote"></p></section>
+    </div>
+  </div>
+</main>
+<footer class="log" id="log">
+  <button id="strip" type="button" aria-expanded="false" aria-controls="drawer"></button>
+  <div class="drawer" id="drawer"><div class="scroll" tabindex="0"><table><tbody id="logbody"></tbody></table></div><p><span lang="en">Entries cannot be edited or removed.</span><span lang="zh-CN">日志不能修改，也不能删除。</span><button type="button" id="wipe" class="link"><span lang="en">Start over (demo only)</span><span lang="zh-CN">从头开始（仅演示用）</span></button></p></div>
+</footer>
+<div id="toast" role="status"></div>
+<script src="../assets/js/sections.js"></script>
+<script src="../assets/js/people.js"></script>
+<script src="../assets/js/records.js"></script>
+<script src="../assets/js/workspace.js"></script>
+<script src="../assets/js/staff.js"></script>
+<script src="../assets/js/access.js"></script>
+<script src="archive/catalog.js"></script>
+<script src="archive/catalog-en.js"></script>
+<script src="archive/register-data.js"></script>
+<script src="../assets/js/today.js"></script>
+</body>
+</html>

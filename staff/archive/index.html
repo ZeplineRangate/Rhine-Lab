@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en-US" data-lang="en" data-staff data-lights="on">
+<!-- 同人虚构作品，仅供本地测试，不公开发布。《明日方舟》、莱茵生命及其标识归鹰角网络所有。 -->
+<head>
+<meta charset="utf-8">
+<style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-en="Archive register, Rhine Lab" data-zh="档案登记簿，莱茵生命内网">Archive register, Rhine Lab</title>
+<link rel="icon" href="../../assets/brand/icon.png">
+<script src="../../assets/js/boot.js"></script>
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/staff.css">
+<link rel="stylesheet" href="plates.css">
+<link rel="stylesheet" href="register.css">
+<link rel="stylesheet" href="print.css" media="print">
+<link rel="expect" href="#ready" blocking="render"><!-- 等脚本填好内容再画第一帧，不然会先闪出一页空登记簿 -->
+</head>
+<body>
+<header class="bar workbar" data-page="archive"></header>
+<main id="main">
+  <section id="register">
+    <aside class="stacks">
+      <header><span id="bay-name"></span><span id="bay-floor"></span></header>
+      <div id="shelf"></div>
+      <div class="position" id="position"></div>
+      <a class="night-link" href="#night">
+        <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16v18H4zM8 3v18m3-13h6m-6 4h6m-6 4h4"/></svg>
+        <span lang="en">Night shift register</span><span lang="zh-CN">夜班日志</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+    </aside>
+    <section class="catalog">
+      <header class="masthead">
+        <h1><span lang="en">Archive register</span><span lang="zh-CN">档案登记簿</span><sup id="count"></sup></h1>
+        <label class="query">
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M16 16l6 6"/></svg>
+          <input type="search" id="query" autocomplete="off" data-ph="Search by number, title or name|检索卷号、题名或人名">
+          <kbd>Ctrl K</kbd>
+        </label>
+      </header>
+      <div class="filters">
+        <div id="scope"></div>
+        <select id="section"></select>
+        <button id="clear" type="button" class="link"></button>
+      </div>
+      <div id="column-head" class="columns"></div>
+      <div id="archive-rows"></div>
+      <section id="slip" aria-live="polite"></section>
+    </section>
+  </section>
+  <section id="reader" hidden tabindex="-1"></section>
+</main>
+<dialog id="instrument"></dialog>
+<footer class="log" id="log">
+  <button id="strip" type="button" aria-expanded="false" aria-controls="drawer"></button>
+  <div class="drawer" id="drawer"><div class="scroll" tabindex="0"><table><tbody id="logbody"></tbody></table></div><p><span lang="en">Entries cannot be edited or removed.</span><span lang="zh-CN">日志不能修改，也不能删除。</span><button type="button" id="wipe" class="link"><span lang="en">Start over (demo only)</span><span lang="zh-CN">从头开始（仅演示用）</span></button></p></div>
+</footer>
+<div id="toast" role="status"></div>
+<script src="../../assets/js/sections.js"></script>
+<script src="../../assets/js/people.js"></script>
+<script src="../../assets/js/records.js"></script>
+<script src="../../assets/js/workspace.js"></script>
+<script src="../../assets/js/staff.js"></script>
+<script src="../../assets/js/access.js"></script>
+<script src="catalog.js"></script>
+<script src="catalog-en.js"></script>
+<script src="register-data.js"></script>
+<script src="plates.js"></script>
+<script src="overlay-plans.js"></script>
+<script src="instruments.js"></script>
+<script src="reader.js"></script>
+<script src="night.js"></script>
+<script src="../../assets/js/shelf.js"></script>
+<script src="register.js"></script>
+<i id="ready" hidden></i>
+</body>
+</html>
