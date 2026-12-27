@@ -1,0 +1,49 @@
+/* 两个站共用：字体、颜色、语言切换。
+   颜色取自《莱茵生命·访问》那一帧：暖白、米灰、标签的土色；琥珀色只当光用，不当颜料用。 */
+@font-face { font-family: "RL Latin"; src: url(../fonts/archivo.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: block; }
+@font-face { font-family: "RL LatinZH"; src: url(../fonts/archivo.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: block; unicode-range: U+20-7E, U+B0, U+B1, U+D7, U+2011, U+2212, U+2190-2193; }
+@font-face { font-family: "RL Cyrillic"; src: url(../fonts/noto-cyrillic.woff2) format("woff2"); font-weight: 100 900; font-display: block; unicode-range: U+400-45F; size-adjust: 97%; } /* 缩一点，和 Archivo 的小写字母一样高 */
+@font-face { font-family: "RL Sans"; src: url(../fonts/noto-sc.woff2) format("woff2"); font-weight: 100 900; font-display: block; }
+@font-face { font-family: "RL Japanese"; src: url(../fonts/noto-jp.woff2) format("woff2"); font-weight: 100 900; font-display: block; }
+@font-face { font-family: "RL Lungmen"; src: url(../fonts/noto-hk.woff2) format("woff2"); font-weight: 100 900; font-display: block; } /* 繁体，香港字形 */
+
+:root {
+  --bg: #eeeae7; --plate: #f8f5f2; --deep: #e2dad3; --line: #d2c7bc; --line-2: #a89a8b; --tab: #b4a28e; --label: #e4dace;
+  --ink: #141312; --ink-2: #5e554c; --lit: #f5e6ba; --glow: #e9b877;
+  --latin: "RL Latin", "RL Cyrillic", "RL Sans", "Helvetica Neue", Arial, sans-serif;
+  --han: "RL LatinZH", "RL Sans", "Microsoft YaHei", sans-serif;
+  --han-hk: "RL LatinZH", "RL Lungmen", "RL Sans", "Microsoft JhengHei UI", sans-serif;
+  --kana: "RL LatinZH", "RL Japanese", "RL Sans", "Yu Gothic UI", sans-serif;
+  --ride: cubic-bezier(.2, .75, .2, 1);
+  color-scheme: light;
+}
+/* 页间过渡。启用它的那条规则写在每页 <head> 的最前面：样式表晚到一步，浏览器就会当作这页不参与而中止过渡 */
+::view-transition-group(*) { animation-duration: .3s; }
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-family: var(--latin); font-size: 16px; line-height: 1.55; background: var(--bg); color: var(--ink); -webkit-text-size-adjust: 100%; font-optical-sizing: auto; }
+html[data-lang="zh"] { font-family: var(--han); line-height: 1.75; }
+html[lang="zh-HK"] { font-family: var(--han-hk); text-autospace: normal; } /* 其余照简体。译文里数字两边不打空格，由浏览器留 */
+html[data-lang="ja"] { font-family: var(--kana); line-height: 1.75; line-break: strict; text-autospace: normal; } /* 数字和假名之间自动留一点空 */
+[data-staff][data-lang="en"] [lang="zh-CN"], [data-staff][data-lang="zh"] [lang="en"] { display: none !important; } /* 内网的中英对照稿 */
+body { min-height: 100vh; min-width: 1060px; } /* 1080 宽的窗口要给滚动条留 15 像素 */
+img, svg, canvas { display: block; max-width: 100%; }
+img { height: auto; } /* 标识在任何宽度下都保持原比例 */
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; color: inherit; letter-spacing: inherit; }
+button { background: none; border: 0; cursor: pointer; text-align: left; }
+ul, ol { list-style: none; }
+table { border-collapse: collapse; width: 100%; }
+th { text-align: left; font-weight: 600; }
+h1, h2, h3 { font-weight: 600; line-height: 1.15; text-wrap: balance; }
+[data-lang="zh"] :is(h1, h2, h3) { line-height: 1.35; font-weight: 700; word-break: keep-all; overflow-wrap: anywhere; } /* 标题只在标点和空格处换行 */
+[lang="zh-HK"] :is(td, .tagplate) { word-break: keep-all; overflow-wrap: anywhere; } /* 表格和牌子也是 */
+[data-lang="ja"] :is(h1, h2, h3) { line-height: 1.35; font-weight: 700; font-feature-settings: "palt"; } /* 假名按字形收紧 */
+[data-lang="ja"] :is(h1, h2, h3, b, th, td, dd, .lead, .tagplate, .slip p) { word-break: auto-phrase; } /* 短的文字按文节换行，正文照常 */
+[data-lang="ja"] p, [lang="zh-HK"] :is(p, td) { text-wrap: pretty; } /* 末行不只剩一个字 */
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.num { font-variant-numeric: tabular-nums; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: fixed; z-index: 99; left: 16px; top: -60px; background: var(--ink); color: var(--bg); padding: 10px 16px; }
+.skip:focus { top: 16px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
